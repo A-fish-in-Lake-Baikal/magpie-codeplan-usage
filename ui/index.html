@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPS Coding Plan用量分析</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>window.__CP_KEY__ = "__CP_KEY_PLACEHOLDER__"; window.__CP_UI__ = "__CP_UI_PLACEHOLDER__";</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/>
+        <path d="M14 46h36" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <rect x="18" y="34" width="7" height="12" rx="2" fill="#f5a623"/>
+        <rect x="29" y="26" width="7" height="20" rx="2" fill="currentColor"/>
+        <rect x="40" y="18" width="7" height="28" rx="2" fill="currentColor"/>
+      </svg>
+      <div>
+        <h1>WPS Coding Plan用量分析</h1>
+        <p class="sub"><span id="baseHost">codeplan</span> · <span id="updatedAt">—</span></p>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="monthRange" id="monthRange">本月累计</span>
+      <button type="button" class="ghost" id="reload" title="刷新">刷新</button>
+      <button type="button" class="ghost" id="openSettings" title="console token 设置">设置</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main id="main">
+    <section class="kpis" id="kpis" aria-label="关键指标"></section>
+
+    <section class="quotaCard" id="quotaCard" hidden>
+      <div class="quotaHead">
+        <span>本月额度 <small class="quotaHint">按自然月累计</small></span>
+        <strong id="quotaMonth">—</strong>
+      </div>
+      <div class="quotaBar"><i id="quotaFill"></i></div>
+      <div class="quotaFoot">
+        <span id="quotaUsed">—</span>
+        <span id="quotaLeft">—</span>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="card chartCard">
+        <div class="cardHead"><h2>Token 趋势</h2><span class="legend">
+          <i class="lg in"></i>输入 <i class="lg out"></i>输出 <i class="lg cr"></i>缓存读 <i class="lg cw"></i>缓存写
+        </span></div>
+        <div class="chart" id="tokenChart"></div>
+      </div>
+      <div class="card chartCard">
+        <div class="cardHead"><h2>费用趋势</h2><span class="legend"><i class="lg cost"></i>费用（元）</span></div>
+        <div class="chart" id="costChart"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="cardHead"><h2>模型构成</h2><span class="muted" id="compTotal"></span></div>
+        <div class="tableWrap" id="composition"></div>
+      </div>
+      <div class="card">
+        <div class="cardHead"><h2>模型 Top</h2><span class="muted" id="modelsTotal"></span></div>
+        <div class="tableWrap" id="usageModels"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="cardHead"><h2>用户 Top</h2><span class="muted" id="usersTotal"></span></div>
+        <div class="tableWrap" id="usageUsers"></div>
+      </div>
+      <div class="card">
+        <div class="cardHead"><h2>客户端 / 版本</h2><span class="muted" id="miscNote"></span></div>
+        <div class="tableWrap" id="versions"></div>
+        <div class="chips" id="clients"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><h2>模型分组</h2><span class="muted" id="groupsNote"></span></div>
+      <div class="tableWrap" id="modelGroups"></div>
+    </section>
+
+    <details class="card raw">
+      <summary><h2>原始数据</h2><span class="muted">调试用：逐个接口的 JSON</span></summary>
+      <div id="raw" class="rawBody"></div>
+    </details>
+
+    <section class="empty" id="empty" hidden>
+      <h2>还没有登录态</h2>
+      <p>在浏览器登录 <code>https://ai-kas.kso.net/codeplan/overview</code> 后，打开 F12 → Application → Local Storage，
+        复制 <code>wps_console_token</code> 的值，点右上角「设置」粘贴。</p>
+      <button type="button" class="primary" id="emptySettings">粘贴 token</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" class="settingsForm">
+    <h2>console 登录态</h2>
+    <p class="muted">token 只保存在本机（<code id="configPath">~/.config/magpie/codeplan-usage.json</code>），不会写进页面或 URL。</p>
+    <label>console token
+      <textarea id="tokenInput" rows="3" spellcheck="false" placeholder="浏览器 Local Storage → wps_console_token"></textarea>
+    </label>
+    <label>Cookie（可选，token 单独无效时再填）
+      <textarea id="cookieInput" rows="3" spellcheck="false" placeholder="整段 Cookie 头，如 kso_sid=…; …"></textarea>
+    </label>
+    <p class="err" id="settingsErr" hidden></p>
+    <p class="muted" id="diag"></p>
+    <div class="dialogActions">
+      <button type="button" class="ghost" id="clearToken">清除</button>
+      <span class="spacer"></span>
+      <button type="button" class="ghost" id="cancelSettings">取消</button>
+      <button type="button" class="primary" id="saveToken">保存并验证</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "codeplan-usage",
+  "version": "0.1.0",
+  "description": "在 magpie 窗口里查看 AI 服务台 codeplan 的「用量分析-概览」：费用、Token、请求、活跃、模型构成与月度额度。由插件自带的本机服务转发 console API。",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "server.mjs",
+    "page",
+    "ui",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/A-fish-in-Lake-Baikal/magpie-codeplan-usage.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "magpie",
+    "magpie-page",
+    "magpie-plugin",
+    "codeplan",
+    "usage"
+  ],
+  "magpie": {
+    "name": "WPS Coding Plan用量分析",
+    "summary": {
+      "en": "The AI 服务台 codeplan Usage Analysis overview inside magpie: cost, tokens, requests, active users, model composition and the monthly quota. Its own local service forwards the console API with a token you paste once.",
+      "zh": "在 magpie 里查看 AI 服务台 codeplan 的「用量分析-概览」：费用、Token、请求、活跃用户、模型构成与月度额度。插件自带本机服务，用你粘贴一次的 console token 转发 console API。"
+    },
+    "page": {
+      "title": "WPS Coding Plan用量分析",
+      "titles": {
+        "en": "WPS Coding Plan Usage",
+        "zh": "WPS Coding Plan用量分析",
+        "zh-TW": "WPS Coding Plan用量分析",
+        "ja": "WPS Coding Plan利用分析"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3468,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 3468,
+      "base": "https://ai-kas.kso.net/codeplan/api",
+      "token": "",
+      "cookie": ""
+    },
+    "permissions": [],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz48cGF0aCBkPSJNMTQgNDZoMzYiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOCIgeT0iMzQiIHdpZHRoPSI3IiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI2Y1YTYyMyIvPjxyZWN0IHg9IjI5IiB5PSIyNiIgd2lkdGg9IjciIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjNGRhM2ZmIi8+PHJlY3QgeD0iNDAiIHk9IjE4IiB3aWR0aD0iNyIgaGVpZ2h0PSIyOCIgcng9IjIiIGZpbGw9IiM0ZGEzZmYiLz48L3N2Zz4="
+  }
+}
