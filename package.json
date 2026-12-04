@@ -21,7 +21,10 @@
     "magpie-page",
     "magpie-plugin",
     "codeplan",
-    "usage"
+    "usage",
+    "opencode",
+    "opencode-plugin",
+    "magpie-plugin-page"
   ],
   "magpie": {
     "name": "WPS Coding Plan用量分析",
